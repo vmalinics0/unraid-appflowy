@@ -17,7 +17,7 @@
   <WebUI>http://[IP]:[PORT:9001]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/vmalinics0/unraid-appflowy/main/templates/AppFlowy-MinIO.xml</TemplateURL>
   <Icon>https://avatars.githubusercontent.com/u/81710027?s=200&amp;v=4</Icon>
-  <ExtraParams>server /data --console-address ":9001"</ExtraParams>
+  <PostArgs>server /data --console-address ":9001"</PostArgs>
   <Requires>Custom Docker network named "appflowy" must exist before deploying any container in this stack. Create it via SSH or the Unraid terminal: docker network create appflowy — Network Type is pre-set to "appflowy" by default, verify it is selected.</Requires>
   <Description>
     MinIO — S3-compatible object storage for all AppFlowy file uploads, attachments, and collaboration data blobs.
