@@ -29,7 +29,7 @@
 
   <!-- Core settings -->
   <Config Name="Postgres User" Target="POSTGRES_USER" Default="postgres" Mode="" Description="PostgreSQL superuser username. Must match the value used in all other AppFlowy services." Type="Variable" Display="always" Required="true" Mask="false">postgres</Config>
-  <Config Name="Postgres Password" Target="POSTGRES_PASSWORD" Default="changeme_strong_password" Mode="" Description="PostgreSQL superuser password. Change this before first start. Must match all other AppFlowy services." Type="Variable" Display="always" Required="true" Mask="true">changeme_strong_password</Config>
+  <Config Name="Postgres Password" Target="POSTGRES_PASSWORD" Default="" Mode="" Description="PostgreSQL superuser password, no default. Must match the password in every AppFlowy Database URL. Generate one with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="Postgres Database" Target="POSTGRES_DB" Default="postgres" Mode="" Description="Default database name." Type="Variable" Display="always" Required="true" Mask="false">postgres</Config>
 
   <!-- Port (internal only — do not expose to host unless needed) -->

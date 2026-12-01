@@ -67,15 +67,35 @@ Step 7 — AppFlowy-Nginx          (deploy last)
 
 ## Required Configuration
 
-Set these values consistently across all templates before starting:
+Set these values consistently across all templates before starting. The secret fields ship empty on purpose and the containers will not start until you fill them in.
+
+Generate each secret with:
+
+```bash
+openssl rand -hex 32
+```
 
 | Setting | Where to set | Notes |
 |---|---|---|
 | `YOUR_SERVER_IP` | All templates | Your Unraid server's LAN IP or domain |
-| Postgres Password | AppFlowy-Postgres, AppFlowy-GoTrue, AppFlowy-Cloud, AppFlowy-Worker, AppFlowy-Search, AppFlowy-AI | Must be identical everywhere |
-| JWT Secret | AppFlowy-GoTrue, AppFlowy-Cloud, AppFlowy-Search, AppFlowy-AI | Min 32 chars; must be identical everywhere |
-| MinIO credentials | AppFlowy-MinIO, AppFlowy-Cloud, AppFlowy-Worker, AppFlowy-Search, AppFlowy-AI | Access key + secret key |
-| Admin email/password | AppFlowy-GoTrue | Login for `/console` |
+| Postgres Password | AppFlowy-Postgres, plus `YOUR_POSTGRES_PASSWORD` in the Database URL of AppFlowy-GoTrue, AppFlowy-Cloud, AppFlowy-Worker, AppFlowy-Search, AppFlowy-AI | Must be identical everywhere |
+| JWT Secret | AppFlowy-GoTrue, AppFlowy-Cloud, AppFlowy-Search, AppFlowy-AI | Random, at least 32 chars, must be identical everywhere |
+| MinIO credentials | AppFlowy-MinIO, AppFlowy-Cloud, AppFlowy-Worker, AppFlowy-Search, AppFlowy-AI | Access key + random secret key |
+| Admin email/password | AppFlowy-GoTrue | Login for `/console`, use a long random password |
+
+### Security notice for existing installs
+
+Earlier versions of these templates came with pre-filled example values for the JWT secret, the GoTrue admin password, the Postgres password and the MinIO secret. Anyone who knows those public values and can reach GoTrue can take over AppFlowy accounts. If you installed with any of them unchanged:
+
+1. Generate a new JWT secret and set it in AppFlowy-GoTrue, AppFlowy-Cloud, AppFlowy-Search and AppFlowy-AI (same value in all four). Existing sessions are signed out.
+2. Change the GoTrue admin password, the Postgres password and the MinIO secret (in AppFlowy-MinIO and every S3 Secret Key). Postgres only reads `POSTGRES_PASSWORD` when the database is first created, so on an existing install change it in the database too, then update AppFlowy-Postgres and every Database URL to match:
+   ```bash
+   docker exec -it AppFlowy-Postgres psql -U postgres -c "ALTER USER postgres PASSWORD 'NEW_PASSWORD';"
+   ```
+3. Download the current nginx config from this repo again. It now blocks the GoTrue admin API (`/gotrue/admin`) from outside the Docker network.
+4. Restart all containers.
+
+To report a security issue, see [SECURITY.md](SECURITY.md).
 
 ## Accessing AppFlowy
 

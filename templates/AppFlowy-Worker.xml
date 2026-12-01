@@ -26,14 +26,14 @@
   </Description>
 
   <!-- Database / Cache -->
-  <Config Name="Database URL" Target="APPFLOWY_WORKER_DATABASE_URL" Default="postgres://postgres:changeme_strong_password@AppFlowy-Postgres:5432/postgres" Mode="" Description="PostgreSQL connection string. Must match AppFlowy-Cloud." Type="Variable" Display="always" Required="true" Mask="false">postgres://postgres:changeme_strong_password@AppFlowy-Postgres:5432/postgres</Config>
+  <Config Name="Database URL" Target="APPFLOWY_WORKER_DATABASE_URL" Default="postgres://postgres:YOUR_POSTGRES_PASSWORD@AppFlowy-Postgres:5432/postgres" Mode="" Description="PostgreSQL connection string. Replace YOUR_POSTGRES_PASSWORD with the password set in AppFlowy-Postgres, and update user and host if you changed them." Type="Variable" Display="always" Required="true" Mask="false">postgres://postgres:YOUR_POSTGRES_PASSWORD@AppFlowy-Postgres:5432/postgres</Config>
   <Config Name="Database Name" Target="APPFLOWY_WORKER_DATABASE_NAME" Default="postgres" Mode="" Description="PostgreSQL database name." Type="Variable" Display="always" Required="true" Mask="false">postgres</Config>
   <Config Name="Redis URL" Target="APPFLOWY_WORKER_REDIS_URL" Default="redis://AppFlowy-Redis:6379" Mode="" Description="Redis connection URL. Must match AppFlowy-Cloud." Type="Variable" Display="always" Required="true" Mask="false">redis://AppFlowy-Redis:6379</Config>
 
   <!-- S3 / MinIO -->
   <Config Name="Use MinIO" Target="APPFLOWY_S3_USE_MINIO" Default="true" Mode="" Description="Set true to use MinIO. Must match AppFlowy-Cloud." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
   <Config Name="S3 Access Key" Target="APPFLOWY_S3_ACCESS_KEY" Default="minioadmin" Mode="" Description="S3/MinIO access key. Must match AppFlowy-MinIO." Type="Variable" Display="always" Required="true" Mask="false">minioadmin</Config>
-  <Config Name="S3 Secret Key" Target="APPFLOWY_S3_SECRET_KEY" Default="changeme_minio_secret" Mode="" Description="S3/MinIO secret key. Must match AppFlowy-MinIO." Type="Variable" Display="always" Required="true" Mask="true">changeme_minio_secret</Config>
+  <Config Name="S3 Secret Key" Target="APPFLOWY_S3_SECRET_KEY" Default="" Mode="" Description="S3/MinIO secret key, no default. Must match MINIO_ROOT_PASSWORD in AppFlowy-MinIO." Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="S3 Bucket" Target="APPFLOWY_S3_BUCKET" Default="appflowy" Mode="" Description="S3/MinIO bucket name. Must match AppFlowy-Cloud." Type="Variable" Display="always" Required="true" Mask="false">appflowy</Config>
   <Config Name="MinIO URL (internal)" Target="APPFLOWY_S3_MINIO_URL" Default="http://AppFlowy-MinIO:9000" Mode="" Description="Internal MinIO API URL." Type="Variable" Display="always" Required="true" Mask="false">http://AppFlowy-MinIO:9000</Config>
   <Config Name="S3 Region" Target="APPFLOWY_S3_REGION" Default="" Mode="" Description="AWS S3 region. Leave empty when using MinIO." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
@@ -50,4 +50,5 @@
   <Config Name="Import Tick Interval (s)" Target="APPFLOWY_WORKER_IMPORT_TICK_INTERVAL" Default="30" Mode="" Description="How often (seconds) the worker polls the import queue." Type="Variable" Display="advanced" Required="false" Mask="false">30</Config>
   <Config Name="Log Level" Target="RUST_LOG" Default="info" Mode="" Description="Rust log level." Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
   <Config Name="Environment" Target="APPFLOWY_WORKER_ENVIRONMENT" Default="production" Mode="" Description="Worker environment. Keep as production." Type="Variable" Display="advanced" Required="false" Mask="false">production</Config>
+  <Config Name="App Environment" Target="APPFLOWY_ENVIRONMENT" Default="production" Mode="" Description="Shared AppFlowy runtime environment, set alongside APPFLOWY_WORKER_ENVIRONMENT as in the upstream compose file. Leave as production." Type="Variable" Display="advanced" Required="false" Mask="false">production</Config>
 </Container>

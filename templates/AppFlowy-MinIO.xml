@@ -32,7 +32,7 @@
 
   <!-- Credentials -->
   <Config Name="Root User (Access Key)" Target="MINIO_ROOT_USER" Default="minioadmin" Mode="" Description="MinIO root username / S3 access key. Change this for production." Type="Variable" Display="always" Required="true" Mask="false">minioadmin</Config>
-  <Config Name="Root Password (Secret Key)" Target="MINIO_ROOT_PASSWORD" Default="changeme_minio_secret" Mode="" Description="MinIO root password / S3 secret key. Change this for production. Must match APPFLOWY_S3_SECRET_KEY in other services." Type="Variable" Display="always" Required="true" Mask="true">changeme_minio_secret</Config>
+  <Config Name="Root Password (Secret Key)" Target="MINIO_ROOT_PASSWORD" Default="" Mode="" Description="MinIO root password / S3 secret key, no default. Must match APPFLOWY_S3_SECRET_KEY in the other services. Generate one with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"></Config>
 
   <!-- Base URL for browser redirect -->
   <Config Name="Browser Redirect URL" Target="MINIO_BROWSER_REDIRECT_URL" Default="http://YOUR_SERVER_IP/minio" Mode="" Description="Public URL for the MinIO web console. Set to http://YOUR_SERVER_IP/minio (or your domain)." Type="Variable" Display="always" Required="true" Mask="false">http://YOUR_SERVER_IP/minio</Config>

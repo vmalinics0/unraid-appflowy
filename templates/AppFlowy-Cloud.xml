@@ -29,11 +29,11 @@
 
   <!-- === Core === -->
   <Config Name="Base URL" Target="APPFLOWY_BASE_URL" Default="http://YOUR_SERVER_IP" Mode="" Description="Public-facing base URL of your AppFlowy instance (e.g. http://192.168.1.100 or https://appflowy.yourdomain.com). No trailing slash." Type="Variable" Display="always" Required="true" Mask="false">http://YOUR_SERVER_IP</Config>
-  <Config Name="JWT Secret" Target="APPFLOWY_GOTRUE_JWT_SECRET" Default="changeme_jwt_secret_min32chars!!" Mode="" Description="Shared JWT secret. MUST be identical to GOTRUE_JWT_SECRET in AppFlowy-GoTrue. Keep private." Type="Variable" Display="always" Required="true" Mask="true">changeme_jwt_secret_min32chars!!</Config>
+  <Config Name="JWT Secret" Target="APPFLOWY_GOTRUE_JWT_SECRET" Default="" Mode="" Description="Shared JWT signing secret, no default. Use the same value in AppFlowy-GoTrue, AppFlowy-Cloud, AppFlowy-Search and AppFlowy-AI. Keep private. Generate one with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="Web URL" Target="APPFLOWY_WEB_URL" Default="http://YOUR_SERVER_IP" Mode="" Description="URL where AppFlowy Web is served. Usually the same as Base URL." Type="Variable" Display="always" Required="true" Mask="false">http://YOUR_SERVER_IP</Config>
 
   <!-- Database / Cache -->
-  <Config Name="Database URL" Target="APPFLOWY_DATABASE_URL" Default="postgres://postgres:changeme_strong_password@AppFlowy-Postgres:5432/postgres" Mode="" Description="PostgreSQL connection string. Update password and host if changed." Type="Variable" Display="always" Required="true" Mask="false">postgres://postgres:changeme_strong_password@AppFlowy-Postgres:5432/postgres</Config>
+  <Config Name="Database URL" Target="APPFLOWY_DATABASE_URL" Default="postgres://postgres:YOUR_POSTGRES_PASSWORD@AppFlowy-Postgres:5432/postgres" Mode="" Description="PostgreSQL connection string. Replace YOUR_POSTGRES_PASSWORD with the password set in AppFlowy-Postgres, and update user and host if you changed them." Type="Variable" Display="always" Required="true" Mask="false">postgres://postgres:YOUR_POSTGRES_PASSWORD@AppFlowy-Postgres:5432/postgres</Config>
   <Config Name="Redis URI" Target="APPFLOWY_REDIS_URI" Default="redis://AppFlowy-Redis:6379" Mode="" Description="Redis connection URI." Type="Variable" Display="always" Required="true" Mask="false">redis://AppFlowy-Redis:6379</Config>
 
   <!-- GoTrue -->
@@ -42,7 +42,7 @@
   <!-- S3 / MinIO -->
   <Config Name="Use MinIO" Target="APPFLOWY_S3_USE_MINIO" Default="true" Mode="" Description="Set true to use MinIO (recommended for self-hosted). Set false to use AWS S3." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
   <Config Name="S3 Access Key" Target="APPFLOWY_S3_ACCESS_KEY" Default="minioadmin" Mode="" Description="S3/MinIO access key. Must match AppFlowy-MinIO MINIO_ROOT_USER." Type="Variable" Display="always" Required="true" Mask="false">minioadmin</Config>
-  <Config Name="S3 Secret Key" Target="APPFLOWY_S3_SECRET_KEY" Default="changeme_minio_secret" Mode="" Description="S3/MinIO secret key. Must match AppFlowy-MinIO MINIO_ROOT_PASSWORD." Type="Variable" Display="always" Required="true" Mask="true">changeme_minio_secret</Config>
+  <Config Name="S3 Secret Key" Target="APPFLOWY_S3_SECRET_KEY" Default="" Mode="" Description="S3/MinIO secret key, no default. Must match MINIO_ROOT_PASSWORD in AppFlowy-MinIO." Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="S3 Bucket" Target="APPFLOWY_S3_BUCKET" Default="appflowy" Mode="" Description="S3/MinIO bucket name. Created automatically on first start if APPFLOWY_S3_CREATE_BUCKET=true." Type="Variable" Display="always" Required="true" Mask="false">appflowy</Config>
   <Config Name="MinIO URL (internal)" Target="APPFLOWY_S3_MINIO_URL" Default="http://AppFlowy-MinIO:9000" Mode="" Description="Internal MinIO API URL for container-to-container communication." Type="Variable" Display="always" Required="true" Mask="false">http://AppFlowy-MinIO:9000</Config>
   <Config Name="S3 Presigned URL Endpoint" Target="APPFLOWY_S3_PRESIGNED_URL_ENDPOINT" Default="http://YOUR_SERVER_IP/minio-api" Mode="" Description="Public-facing URL for MinIO presigned file access. Clients use this to upload/download files directly." Type="Variable" Display="always" Required="true" Mask="false">http://YOUR_SERVER_IP/minio-api</Config>

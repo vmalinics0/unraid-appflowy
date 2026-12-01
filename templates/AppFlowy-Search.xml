@@ -29,16 +29,16 @@
   <Config Name="Keyword Index Directory" Target="/var/lib/appflowy/keyword_index" Default="/mnt/user/appdata/AppFlowy-Search/keyword_index" Mode="rw" Description="Persistent directory for the full-text (keyword) search index. Must have sufficient free space." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/AppFlowy-Search/keyword_index</Config>
 
   <!-- Database / Cache -->
-  <Config Name="Database URL" Target="APPFLOWY_SEARCH_DATABASE_URL" Default="postgres://postgres:changeme_strong_password@AppFlowy-Postgres:5432/postgres" Mode="" Description="PostgreSQL connection string. Must match AppFlowy-Cloud." Type="Variable" Display="always" Required="true" Mask="false">postgres://postgres:changeme_strong_password@AppFlowy-Postgres:5432/postgres</Config>
+  <Config Name="Database URL" Target="APPFLOWY_SEARCH_DATABASE_URL" Default="postgres://postgres:YOUR_POSTGRES_PASSWORD@AppFlowy-Postgres:5432/postgres" Mode="" Description="PostgreSQL connection string. Replace YOUR_POSTGRES_PASSWORD with the password set in AppFlowy-Postgres, and update user and host if you changed them." Type="Variable" Display="always" Required="true" Mask="false">postgres://postgres:YOUR_POSTGRES_PASSWORD@AppFlowy-Postgres:5432/postgres</Config>
   <Config Name="Redis URL" Target="APPFLOWY_SEARCH_REDIS_URL" Default="redis://AppFlowy-Redis:6379" Mode="" Description="Redis connection URL." Type="Variable" Display="always" Required="true" Mask="false">redis://AppFlowy-Redis:6379</Config>
 
   <!-- JWT -->
-  <Config Name="JWT Secret" Target="APPFLOWY_GOTRUE_JWT_SECRET" Default="changeme_jwt_secret_min32chars!!" Mode="" Description="Shared JWT secret. Must be identical to GoTrue and AppFlowy-Cloud." Type="Variable" Display="always" Required="true" Mask="true">changeme_jwt_secret_min32chars!!</Config>
+  <Config Name="JWT Secret" Target="APPFLOWY_GOTRUE_JWT_SECRET" Default="" Mode="" Description="Shared JWT signing secret, no default. Use the same value in AppFlowy-GoTrue, AppFlowy-Cloud, AppFlowy-Search and AppFlowy-AI. Keep private. Generate one with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"></Config>
 
   <!-- S3 / MinIO -->
   <Config Name="Use MinIO" Target="APPFLOWY_S3_USE_MINIO" Default="true" Mode="" Description="Set true to use MinIO." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
   <Config Name="S3 Access Key" Target="APPFLOWY_S3_ACCESS_KEY" Default="minioadmin" Mode="" Description="S3/MinIO access key." Type="Variable" Display="always" Required="true" Mask="false">minioadmin</Config>
-  <Config Name="S3 Secret Key" Target="APPFLOWY_S3_SECRET_KEY" Default="changeme_minio_secret" Mode="" Description="S3/MinIO secret key." Type="Variable" Display="always" Required="true" Mask="true">changeme_minio_secret</Config>
+  <Config Name="S3 Secret Key" Target="APPFLOWY_S3_SECRET_KEY" Default="" Mode="" Description="S3/MinIO secret key, no default. Must match MINIO_ROOT_PASSWORD in AppFlowy-MinIO." Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="S3 Bucket" Target="APPFLOWY_S3_BUCKET" Default="appflowy" Mode="" Description="S3/MinIO bucket name." Type="Variable" Display="always" Required="true" Mask="false">appflowy</Config>
   <Config Name="MinIO URL (internal)" Target="APPFLOWY_S3_MINIO_URL" Default="http://AppFlowy-MinIO:9000" Mode="" Description="Internal MinIO API URL." Type="Variable" Display="always" Required="true" Mask="false">http://AppFlowy-MinIO:9000</Config>
   <Config Name="S3 Region" Target="APPFLOWY_S3_REGION" Default="" Mode="" Description="AWS S3 region (leave empty for MinIO)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
